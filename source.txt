@@ -1,0 +1,27 @@
+#ifndef LZ77_COMPRESSION_H
+#define LZ77_COMPRESSION_H
+
+#include <vector>
+#include <cstdint>
+#include <cstddef>
+
+// ═══════════════════════════════════════════════
+//  Constants
+// ═══════════════════════════════════════════════
+static constexpr int WINDOW_SIZE   = 32768;
+static constexpr int MAX_MATCH_LEN = 258;
+static constexpr int MIN_MATCH_LEN = 3;
+
+// ═══════════════════════════════════════════════
+//  LZ77 token
+// ═══════════════════════════════════════════════
+struct Token {
+    bool     is_literal;
+    uint8_t  literal;
+    uint16_t length;
+    uint16_t distance;
+};
+
+std::vector<Token> lz77_compress(const uint8_t* data, size_t len);
+
+#endif
